@@ -21,41 +21,145 @@ html {
 
 /* Archivo: wwwroot/css/site.css */
 
-/* 1. Fondo Neutro (Gris claro o blanco suave) */
 body {
-    background-color: #f8f9fa; /* Gris muy claro (similar a Bootstrap 'light') */
-    padding-top: 5rem;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía profesional */
+    background-image: url('../Images/sports-background.jpg'); /* ¡TU IMAGEN! */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #FFC107; /* Letra amarilla (Bootstrap 'warning') */
+    position: relative; /* Necesario para el overlay global */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* 2. Contenedor del Formulario (Tarjeta limpia y centrada) */
-.login-container {
-    padding: 30px;
-    background-color: white; /* Fondo blanco */
-    border-radius: 10px; /* Bordes ligeramente redondeados */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil y profesional */
-    border-top: 4px solid #007bff; /* Línea de acento azul primario en la parte superior */
+    /* student comment: Un overlay oscuro para TODO el body */
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.8); /* Capa negra translucida más fuerte */
+        z-index: -1; /* Lo ponemos debajo del contenido */
+    }
+main {
+    position: relative;
+    z-index: 0;
+    flex-grow: 1;
+}
+footer {
+    flex-shrink: 0;
 }
 
-/* 3. Estilos de Input (Mejorar foco) */
-.form-control:focus {
-    border-color: #007bff; /* Borde azul de acento al hacer foco */
-    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); /* Sombra de foco más suave */
+
+.welcome-background {
+   
+    background-size: cover; /* Cubre toda el area */
+    background-position: center;
+    background-attachment: fixed; /* El fondo no se mueve con el scroll */
+    position: relative; /* Necesario para el overlay */
+    padding: 6rem 0; /* Espaciado interno */
 }
 
-/* 4. Botón de Envío (Usa el azul primario de Bootstrap) */
+  
+    .welcome-background::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7); /* Capa negra translucida */
+        z-index: 1;
+    }
+
+/* student comment: 
+  Nos aseguramos que el contenido este por ENCIMA del overlay.
+*/
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    background-image: url(https://static.vecteezy.com/system/resources/previews/007/931/192/non_2x/incredible-sports-background-in-geometric-style-design-dark-sports-background-illustration-vector.jpg)
+}
+
+/* student comment: 
+  Estilo para las "tarjetas" de deportes.
+  Usamos transparencia para ver el fondo.
+*/
+.sport-card {
+    background-color: rgba(34, 34, 34, 0.8); /* Fondo de tarjeta translucido */
+    border: 1px solid #FFC107; /* Borde amarillo */
+    transition: all 0.3s ease-in-out; /* Efecto suave */
+}
+
+    .sport-card:hover {
+        transform: translateY(-10px); /* Efecto de "levantarse" */
+        box-shadow: 0 10px 20px rgba(255, 193, 7, 0.15); /* Sombra amarilla */
+    }
+
+    .sport-card .card-title {
+        color: #FFC107; /* Titulo de tarjeta amarillo */
+    }
+
+    .sport-card .card-text {
+        color: #eee; /* Texto de tarjeta mas claro */
+    }
+
+/* Paneles y formularios */
+.card {
+    background-color: #333 !important; /* Fondo de las "tarjetas" */
+    border-color: #FFC107;
+}
+
+/* Cajas de texto y botones */
+.form-control {
+    background-color: #555;
+    color: #fff;
+    border-color: #FFC107;
+}
+
+    .form-control:focus {
+        background-color: #555;
+        color: #fff;
+        border-color: #fff;
+        box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25); /* Sombra de foco amarilla */
+    }
+
+.form-label {
+    color: #FFC107; /* Etiquetas de formulario amarillas */
+}
+
 .btn-primary {
-    background-color: #007bff; /* Azul estándar de Bootstrap */
-    border-color: #007bff;
-    transition: background-color 0.3s ease;
+    background-color: #FFC107;
+    border-color: #FFC107;
+    color: #222; /* Texto oscuro para botones amarillos */
 }
 
     .btn-primary:hover {
-        background-color: #0056b3; /* Azul más oscuro al pasar el mouse */
-        border-color: #0056b3;
+        background-color: #ffda6a;
+        border-color: #ffda6a;
+        color: #222;
     }
 
-/* 5. Mensajes de error */
+/* Links */
+a {
+    color: #ffda6a; /* Links amarillos mas claros */
+}
+
+    a:hover {
+        color: #fff;
+    }
+
+/* Tablas (si las usamos) */
+.table {
+    color: #FFC107;
+}
+/*Footer*/
+
+
+/* Mensajes de error */
 .text-danger {
     color: #dc3545 !important;
     font-size: 0.85em;
